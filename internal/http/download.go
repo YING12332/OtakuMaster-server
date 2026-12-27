@@ -26,14 +26,16 @@ func NewDownloadHandler(apkDir string) *DownloadHandler {
 func (h *DownloadHandler) DownloadApk(c *gin.Context) {
 	filename := c.Param("file")
 	filename = strings.TrimPrefix(filename, "/")
-
+	fmt.Printf("[DEBUG] Request filename: %s, ApkDir: %s\n", filename, h.ApkDir)
 	// 处理 latest 别名
 	if filename == "latest" {
 		latest, err := h.findLatestApk()
 		if err != nil {
+			fmt.Printf("[DEBUG] findLatestApk error: %v\n", err) // <--- 添加日志
 			c.JSON(http.StatusNotFound, gin.H{"error": "No latest version found"})
 			return
 		}
+		fmt.Printf("[DEBUG] Resolved latest to: %s\n", latest) // <--- 添加日志
 		filename = latest
 	}
 
@@ -72,13 +74,18 @@ func (h *DownloadHandler) DownloadApk(c *gin.Context) {
 }
 
 func (h *DownloadHandler) findLatestApk() (string, error) {
+	fmt.Printf("DEBUG: Searching apks in dir: %s\n", h.ApkDir)
 	entries, err := os.ReadDir(h.ApkDir)
 	if err != nil {
+		fmt.Printf("DEBUG: ReadDir error: %v\n", err)
 		return "", err
 	}
+	fmt.Printf("DEBUG: Found %d entries\n", len(entries))
 
 	var apks []string
 	for _, e := range entries {
+		fmt.Printf("DEBUG: Checking file: %s, isDir: %v\n", e.Name(), e.IsDir())
+		fmt.Printf("[DEBUG] Scanning file: %s\n", e.Name()) // <--- 添加日志
 		if !e.IsDir() && strings.HasSuffix(e.Name(), ".apk") {
 			apks = append(apks, e.Name())
 		}

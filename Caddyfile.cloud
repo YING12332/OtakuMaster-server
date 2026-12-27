@@ -1,0 +1,18 @@
+# Keep older Android clients working on the original public, read-only URLs.
+http://{$OTAKU_DOMAIN} {
+    @legacy {
+        method GET HEAD
+        path /health /api/v1/version /download/*
+    }
+    handle @legacy {
+        reverse_proxy api:8080
+    }
+    handle {
+        respond "HTTPS required" 403
+    }
+}
+
+https://{$OTAKU_DOMAIN} {
+    encode gzip
+    reverse_proxy api:8080
+}

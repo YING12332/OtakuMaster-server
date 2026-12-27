@@ -1,0 +1,46 @@
+version: "3.8"
+services:
+  api:
+    image: ${OTAKU_IMAGE:-otakumaster-server-api:cloud}
+    restart: unless-stopped
+    environment:
+      APP_PORT: "8080"
+      GIN_MODE: release
+      DATA_DIR: /data
+      VERSION_DATA_DIR: /data/version/android
+      APK_DIR: /data/apks
+      OTAKU_CLOUD_DIR: /data/cloud
+      OTAKU_PUBLIC_URL: https://${OTAKU_DOMAIN:?Set OTAKU_DOMAIN}
+      OTAKU_TRUSTED_PROXIES: 172.29.117.2
+      OTAKU_ADMIN_USERNAME: ${OTAKU_ADMIN_USERNAME:-admin}
+      OTAKU_ADMIN_PASSWORD: ${OTAKU_ADMIN_PASSWORD:-}
+      GOMEMLIMIT: 192MiB
+      GOMAXPROCS: "2"
+    volumes:
+      - ./data:/data
+    networks:
+      backend:
+        ipv4_address: 172.29.117.3
+  proxy:
+    image: ${OTAKU_PROXY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    environment:
+      OTAKU_DOMAIN: ${OTAKU_DOMAIN:?Set OTAKU_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile.cloud:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      backend:
+        ipv4_address: 172.29.117.2
+networks:
+  backend:
+    ipam:
+      config:
+        - subnet: 172.29.117.0/28
+volumes:
+  caddy_data:
+  caddy_config:

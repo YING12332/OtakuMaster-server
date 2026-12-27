@@ -1,0 +1,3 @@
+*.sh text eol=lf
+Caddyfile.cloud text eol=lf
+*.bat text eol=crlf

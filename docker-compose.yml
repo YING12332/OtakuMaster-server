@@ -1,4 +1,7 @@
+version: "3.9"
+
 services:
+  # === 基础设施（可选，默认不启动）===
   mysql:
     profiles: ["infra"]
     image: mysql:8.4
@@ -17,6 +20,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    restart: unless-stopped
 
   minio:
     profiles: ["infra"]
@@ -31,28 +35,25 @@ services:
       - "9001:9001"
     volumes:
       - minio_data:/data
+    restart: unless-stopped
 
+  # === 核心服务：版本控制 + APK 下载 ===
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: otaku-api
+    # 关键：服务器不能 build（拉不到 Docker Hub），所以用 image
+    image: otakumaster-server-api:latest
+    container_name: ${CONTAINER_NAME:-otaku-api}
     env_file:
       - .env
     ports:
-      - "80:8080"
+      - "${HOST_PORT:-80}:${APP_PORT:-8080}"
     volumes:
-      # - "D:/Desktop/MyProjects/OtakuMaster/OtakuMaster-server/data:/data"
-      - "/opt/OtakuMaster-server/data:/data"
-      # - "C:/Users/Administrator/Desktop/OtakuMaster-server/data:/data"
+      # 使用相对路径，数据存在 docker-compose.yml 所在目录的 data 文件夹中
+      - "./data:/data"
     environment:
-      - VERSION_DATA_DIR=/data/version
+      - VERSION_DATA_DIR=/data/version/android
       - APK_DIR=/data/apks
-    depends_on:
-      mysql:
-        condition: service_healthy
-      minio:
-        condition: service_started
+      - GIN_MODE=release
+    restart: unless-stopped
 
 volumes:
   mysql_data:

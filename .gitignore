@@ -14,10 +14,43 @@ go.work.sum
 # ===== Build =====
 /bin/
 /dist/
+/tmp_server
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.apk
+*.aab
+*.otaku_backup
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.jsonl
+*.jsonl.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+*.crt
+*.ppk
+/caddy-data/
+/caddy-config/
+/pre-upgrade-*/
+/initial-*/
+/images.env
+/update/
+/.migration-ready
+/.local/
+__pycache__/
 
 # ===== Environment =====
 .env
 .env.*
+*.env
 !.env.example
 
 # ===== Logs =====

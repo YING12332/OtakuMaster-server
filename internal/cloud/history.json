@@ -1,0 +1,128 @@
+[
+  {
+    "versionName": "1.0.1",
+    "versionCode": 10001,
+    "packageName": "com.example.otakumaster",
+    "sha256": "fd23b62a741d36058079e57058eefc3d66023b6f009dffe779f58ca24b133031",
+    "notes": "修改了app的图标logo"
+  },
+  {
+    "versionName": "1.1.0",
+    "versionCode": 10100,
+    "packageName": "com.example.otakumaster",
+    "sha256": "52a800e938dba8019c4df2e54dae61592a1aa0ed6ac75b9206f6061104358c60",
+    "notes": "增加了番剧痕迹功能，用户现在可以自行为番剧添加\\删除\\编辑痕迹，优化了更新跳转逻辑"
+  },
+  {
+    "versionName": "1.1.1",
+    "versionCode": 10101,
+    "packageName": "com.example.otakumaster",
+    "sha256": "3db817a4ec365a0aef3e9098733feaa5c5b66fb7995cc03b7ce1c65c84dcd62b",
+    "notes": "修改了部分样式以适配更多机型,修改了更新软件逻辑。修改了后端的url，现在取消了端口8080"
+  },
+  {
+    "versionName": "1.2.0",
+    "versionCode": 10200,
+    "packageName": "com.example.otakumaster",
+    "sha256": "85749677384517a01d13ff74392ace0901473aefcc5744f526fcdb330e6cfded",
+    "notes": "增加了番剧集数记录功能"
+  },
+  {
+    "versionName": "1.2.1",
+    "versionCode": 10201,
+    "packageName": "com.example.otakumaster",
+    "sha256": "a7f6b42753d289be967dc81e57c80c4c76fbfe14a111823e20d15252403ec8b3",
+    "notes": "修复了部分样式适配问题"
+  },
+  {
+    "versionName": "2.0.0",
+    "versionCode": 20000,
+    "packageName": "com.example.otakumaster",
+    "sha256": "cfa54520710589f8563ad84689cf0d43f53d7037fc13fdebb97430ec4eb85071",
+    "notes": "增加了本地备份的导出和导入功能（测试版）"
+  },
+  {
+    "versionName": "2.0.1",
+    "versionCode": 20001,
+    "packageName": "com.example.otakumaster",
+    "sha256": "8b1dd3967b7e0596076fffff2ff2da25005ca2978b9f42e8a127ae53c56c61dd",
+    "notes": "优化了部分提示以及弹窗逻辑"
+  },
+  {
+    "versionName": "2.1.0",
+    "versionCode": 20100,
+    "packageName": "com.example.otakumaster",
+    "sha256": "427012735fa08b11b546e928d4b402310f4ff2d1a29ee8d0f38574b05be4eba2",
+    "notes": "修改了系列查询逻辑，开放新增番剧时选择系列与其他状态"
+  },
+  {
+    "versionName": "2.1.1",
+    "versionCode": 20101,
+    "packageName": "com.example.otakumaster",
+    "sha256": "79389a016699ddbebd3c0dab559bc636a96767544861f80eb1a3227606957e13",
+    "notes": "增加部分文本优化，修复了系列删除逻辑"
+  },
+  {
+    "versionName": "2.2.1",
+    "versionCode": 20201,
+    "packageName": "com.example.otakumaster",
+    "sha256": "672aa751930cd436a39b92c835b2060ec8b6d4c8b7a88a27f08d9c4b6814dce9",
+    "notes": "增加了随机抽取功能，增加番剧统计功能"
+  },
+  {
+    "versionName": "2.3.0",
+    "versionCode": 20300,
+    "packageName": "com.example.otakumaster",
+    "sha256": "1b97fc48af361537fe8ada6c806f9d3d2f17525977ea89d9eaa1e26a498d90fb",
+    "notes": "优化了简介填写方式，优化了搜索功能，优化了首页番剧排序方式，新增了在系列详情中可以查看系列下番剧的所有痕迹，新增系列详情中可以添加痕迹"
+  },
+  {
+    "versionName": "2.3.1",
+    "versionCode": 20301,
+    "packageName": "com.example.otakumaster",
+    "sha256": "db98e2647ac0c190aac5072095fde1d0777787f43e737a5e2f802c79296dd55e",
+    "notes": "修复了简介填写逻辑"
+  },
+  {
+    "versionName": "2.3.2",
+    "versionCode": 20302,
+    "packageName": "com.example.otakumaster",
+    "sha256": "12f42315484edee3edcdf184dfd93ff2ac5b35e0e23dc74bfe87d59501030e50",
+    "notes": "修复了首页列表定位逻辑问题，新增了番剧名称长按复制等功能"
+  },
+  {
+    "versionName": "3.0.0",
+    "versionCode": 30000,
+    "packageName": "com.example.otakumaster",
+    "sha256": "08bcd547e2c332a656ddfb68e227bd899c252afeb2a558b642cdb3c9d2ac12a8",
+    "notes": "新增了记录查看功能"
+  },
+  {
+    "versionName": "3.0.1",
+    "versionCode": 30001,
+    "packageName": "com.example.otakumaster",
+    "sha256": "85ab6c7ba85b3e9fbbd02906849e29825d748a327862524c23ac9fd7505aa655",
+    "notes": "修复了添加番剧时出现两次状态的bug"
+  },
+  {
+    "versionName": "3.0.2",
+    "versionCode": 30002,
+    "packageName": "com.example.otakumaster",
+    "sha256": "6c520c02f641babb786f2f418cdcc9603e4482fd1b8cf76d8455640f441509f4",
+    "notes": "修复了添加数据时重复添加的bug"
+  },
+  {
+    "versionName": "3.1.0",
+    "versionCode": 30100,
+    "packageName": "com.example.otakumaster",
+    "sha256": "797c58a857f2402dba85124ef6921b95c5b6574d20c2f263aa0351408642453c",
+    "notes": "进行了史无前例的UI更新"
+  },
+  {
+    "versionName": "3.2.0",
+    "versionCode": 30200,
+    "packageName": "com.ying.otakumaster",
+    "sha256": "ca257c57ce6e036563de0d1908491e3d344a906bcb9c1d7bfea5546490b0b8aa",
+    "notes": "液态玻璃界面升级，优化系统性能。切换至 com.ying.otakumaster，支持新旧版本共存和旧版存档文件导入"
+  }
+]

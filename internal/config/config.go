@@ -2,6 +2,7 @@ package config
 
 import (
 	"os"
+	"path/filepath"
 
 	"github.com/joho/godotenv"
 )
@@ -25,16 +26,27 @@ func Load() {
 
 	dataDir := getEnv("DATA_DIR", "./data")
 
+	// 优先读取 APK_DIR，如果没有则拼接
+	apkDir := getEnv("APK_DIR", "")
+	if apkDir == "" {
+		apkDir = filepath.Join(dataDir, "apks")
+	}
+
+	versionDataDir := getEnv("VERSION_DATA_DIR", "")
+	if versionDataDir == "" {
+		versionDataDir = filepath.Join(dataDir, "version", "android")
+	}
+
 	Cfg = &Config{
 		HTTPPort:       getEnv("APP_PORT", "8080"),
 		MysqlDSN:       getEnv("MYSQL_DSN", ""),
 		MinioEndpoint:  getEnv("MINIO_ENDPOINT", "localhost:9000"),
-		MinioAccessKey: getEnv("MINIO_ACCESS_KEY", "minioadmin"),
-		MinioSecretKey: getEnv("MINIO_SECRET_KEY", "minioadmin123"),
+		MinioAccessKey: getEnv("MINIO_ACCESS_KEY", ""),
+		MinioSecretKey: getEnv("MINIO_SECRET_KEY", ""),
 		MinioBucket:    getEnv("MINIO_BUCKET", "otaku-backups"),
 		DataDir:        dataDir,
-		VersionDataDir: dataDir + "/version/android", // Assuming this structure
-		ApkDir:         dataDir + "/apks",            // Assuming this structure
+		VersionDataDir: versionDataDir,
+		ApkDir:         apkDir,
 	}
 }
 
